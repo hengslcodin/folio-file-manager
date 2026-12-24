@@ -1,0 +1,13 @@
+services:
+  folio:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: 3000
+      DATABASE_PATH: /app/data/notes.sqlite
+    volumes:
+      - folio-data:/app/data
+    restart: unless-stopped
+volumes:
+  folio-data:
